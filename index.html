@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Machine India</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px clamp(16px, 5vw, 50px);
+    }
+
+    .logo img {
+      width: 100px;
+    }
+
+    .menu img {
+      width: 30px;
+      cursor: pointer;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      position: relative;
+      zoom: 1;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-text {
+      position: absolute;
+      top: 40px;
+      left: 48%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-text h1 {
+      text-align: center;
+      font-family: "Roboto", sans-serif;
+      font-size: clamp(46px, 8vw, 120px);
+      font-weight: 900;
+      font-style: italic;
+      font-variation-settings:
+        "wdth" 100;
+      /* Adjust the width value as needed */
+      ;
+      color: white;
+      line-height: 0.9;
+      text-transform: uppercase;
+      text-shadow: 5px 5px 2px rgba(0, 0, 0, 0.9);
+      margin: 0 auto;
+      max-width: 90%;
+      white-space: normal;
+    }
+
+    .hero-text h4 {
+      display: block;
+      color: white;
+      opacity: 1;
+      visibility: visible;
+      margin-top: 18px;
+      font-family: "Roboto", sans-serif;
+      font-size: 20px;
+      font-style: normal;
+    }
+
+    .container {
+      width: 100%;
+      padding-left: 0px;
+      padding-right: 0px;
+
+
+    }
+
+    .talk-btn {
+      display: inline-block;
+      background-color: #a00016;
+      color: #fff;
+      font-family: "Roboto", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 16px 40px;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .content {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .content-text {
+      flex: 1 1 520px;
+      padding-left: 24px;
+    }
+
+
+    .content-text p {
+      font-family: "Roboto", sans-serif;
+      font-size: 20px;
+      line-height: 1;
+      margin-left: 1px;
+
+    }
+
+    .content-text h2 {
+      font-family: "Roboto", sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 30px;
+    }
+
+    .voyager-image {
+      flex: 1 1 420px;
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .voyager-image img {
+      width: min(600px, 100%);
+      height: auto;
+    }
+
+    .content-lasvegas {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 20px;
+      min-height: 500px;
+      background: url("images/Las2.jpeg") center center no-repeat;
+      background-size: cover;
+      /* Shows the whole image */
+      background-position: center top;
+      /* Centers the image */
+    }
+
+    .lasvegas-text {
+      display: flex;
+      justify-content: center;
+      position: static;
+      color: white;
+      opacity: 1;
+      visibility: visible;
+      margin-top: 0;
+      font-family: "Roboto", sans-serif;
+      font-size: 20px;
+      font-style: normal;
+      padding: 0 16px;
+      font-size: clamp(28px, 4vw, 40px);
+      text-align: center;
+      /* Font size */
+    }
+
+    .success-story {
+      display: block;
+      position: static;
+      color: white;
+      opacity: 1;
+      visibility: visible;
+      margin-top: 0;
+      font-family: "Roboto", sans-serif;
+      font-weight: bold;
+      transform: none;
+      font-size: 20px;
+      /* Font size */
+    }
+
+    .success-story p {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .post-btn {
+      display: inline-block;
+      position: static;
+      background: #c20d3a;
+      /* Dark crimson */
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 36px;
+      margin-left: 0;
+
+      font-size: 16px;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+
+    }
+
+
+    .steps-banner {
+      width: 100%;
+      height: 90px;
+      background: linear-gradient(90deg, #2f4a87 0%, #344c8d 50%, #a10fe2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .steps-banner h2 {
+      margin: 0;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 600;
+      font-family: "Roboto", sans-serif;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+
+    .light-gradient {
+      width: 100%;
+      margin: 0;
+      background: linear-gradient(90deg,
+          #d3d3d3 0%,
+          #e5e5e5 35%,
+          #f4f4f4 70%,
+          #ffffff 100%);
+    }
+
+    .five-columns {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .column {
+      flex: 1 1 220px;
+      min-width: 220px;
+      padding: 25px 20px;
+      text-align: center;
+      border-radius: 8px;
+
+    }
+
+    .seeing-column {
+      flex: 1 1 320px;
+    }
+
+    .column-middle {
+      display: flex;
+      align-items: center;
+      flex: 0 0 200px;
+      min-height: 180px;
+      padding: 18px 14px;
+    }
+
+    .column-middle h4 {
+      margin: 0;
+      position: relative;
+      top: -40px;
+    }
+
+    .social-column {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      margin-left: auto;
+      min-height: 220px;
+      padding: 25px 20px;
+      flex: 1 1 300px;
+    }
+
+    .social-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 50px;
+      /* Space between icons */
+    }
+
+    .social-btn {
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .social-btn img {
+      width: 32px;
+      /* Adjust size as needed */
+      height: 32px;
+      display: block;
+    }
+
+    .column h3 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      color: #2f4a87;
+    }
+
+    .column h4 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #000000;
+      text-align: left;
+      font-family: sans-serif;
+    }
+
+    .column p {
+      margin: 0;
+      font-size: 16px;
+      color: #555;
+      text-align: left;
+      font-family: "Roboto", sans-serif;
+    }
+
+    .tmi-logo {
+      width: 300px;
+      height: auto;
+      margin-bottom: 10px;
+      margin-top: 50px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-text {
+        left: 50%;
+      }
+
+      .content {
+        gap: 18px;
+      }
+
+      .content-text {
+        padding-left: 16px;
+      }
+
+      .column-middle {
+        min-height: 180px;
+      }
+
+      .column-middle h4 {
+        top: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 14px 16px;
+      }
+
+      .logo img {
+        width: 84px;
+      }
+
+      .hero-text {
+        top: 20px;
+        left: 50%;
+        width: calc(100% - 24px);
+      }
+
+      .hero-text h1 {
+        font-size: clamp(36px, 11vw, 68px);
+        line-height: 1;
+      }
+
+      .hero-text h4 {
+        font-size: 16px;
+      }
+
+      .content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .content-text {
+        flex: 1 1 auto;
+        padding: 0 16px;
+      }
+
+      .content-text p {
+        font-size: 18px;
+        line-height: 1.45;
+      }
+
+      .voyager-image {
+        justify-content: center;
+        margin: 8px 0 18px;
+      }
+
+      .content-lasvegas {
+        min-height: 380px;
+      }
+
+      .lasvegas-text {
+        font-size: clamp(24px, 7vw, 34px);
+      }
+
+      .success-story {
+        font-size: 18px;
+      }
+
+      .post-btn {
+        margin-left: 0;
+      }
+
+      .five-columns {
+        padding: 16px;
+        gap: 16px;
+      }
+
+      .column,
+      .seeing-column,
+      .column-middle,
+      .social-column {
+        flex: 1 1 100%;
+        min-width: 100%;
+        min-height: auto;
+        padding: 12px 0;
+      }
+
+      .column-middle h4 {
+        top: 0;
+      }
+
+      .social-buttons {
+        justify-content: center;
+        margin-top: 0;
+        gap: 12px;
+      }
+
+      .tmi-logo {
+        width: min(240px, 68vw);
+        margin-top: 0;
+      }
+    }
+  </style>
+
+
+</head>
+
+<body>
+  <div class="navbar">
+    <div class="logo">
+      <img src="images/logo.jpg" alt="Time Machine India Logo">
+    </div>
+
+    <div class="menu">
+      <img src="images/menu.png" alt="Menu">
+    </div>
+  </div>
+  <section class="container">
+    <div class="hero-image">
+      <img src="images/hero.png" alt="Hero Image">
+
+      <div class="hero-text">
+
+        <h1>DRIVE THAT <br>FORGES A FUTURE</h1>
+
+        <h4>The Best in Marketing Creative Storyteller and Network Service</h4>
+
+        <div><button class="talk-btn">Talk to Goutam</button></div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="content-text">
+        <p>
+          Welcome to timemachineindia.com The Best in Marketing Creative Storyteller and Network Service dynamic digital
+          platform that has made significant mark in both National and International markets.
+        </p>
+        <p>
+          Our deep understanding of categories like FMCG products, Health Care, Fashion, Pharma, Technology and Retail
+          met with stellar creative execution, make us a uniquely powerful brand partner.
+        </p>
+        <h2>The Art of Insightful Connection</h2>
+        <p>In a world of overloaded information. How do you stand out in eight seconds and make the right impression.
+          timemachineindia.com master the art of marketing‑led creative storytelling. Whether it’s through leadership
+          positioning, engaging branding projects, multimedia film & video, exhibition design visual language, mass
+          media press advertising or social media, direct campaigns and photography.</p>
+        <h2>Expertise At Your Command</h2>
+        <p>We pride ourselves on our wealth of knowledge and expertise. We believe that every brand has a unique story
+          waiting to be told, and we are here to help you articulate that narrative effectively.</p>
+        <div style="text-align: center; margin-top: 20px; margin-bottom: 20px;">
+          <button class="talk-btn">Our Services</button>
+        </div>
+
+      </div>
+      <div class="voyager-image" style="margin-top: 0; margin-bottom: 20px;">
+        <img src="images/bdrs-300x179.jpeg" width="596" height="356" alt="BDRS Image">
+      </div>
+    </div>
+    <div class="content-lasvegas">
+      <div class="lasvegas-text">
+        <h2>We also made Las Vegas smile</h2>
+      </div>
+      <div class="success-story">
+        <p>
+          A SUCCESS STORY
+          <button class="post-btn">POST</button>
+        </p>
+      </div>
+    </div>
+
+    <section class="steps-banner">
+      <h2>Three easy steps. Post. Pay. Approve.</h2>
+    </section>
+
+    <section class="light-gradient">
+
+      <div class="five-columns">
+        <div class="column">
+          <img class="tmi-logo" src="images/tmi1-logo-1.png" alt="Time Machine Logo">
+        </div>
+
+        <div class="column seeing-column">
+          <h4>Seeing comes before words</h4>
+          <p>
+            Timemachineindia.com The Best in Marketing Creative Storyteller and Network Service.
+            Our path breaking ideas. Strategic creative direction
+            with clearly define objective, provide best single minded focused solution to the given project.
+          </p>
+        </div>
+
+        <div class="column column-middle">
+          <h4>A different league</h4>
+        </div>
+
+        <div class="column social-column">
+          <div class="social-buttons">
+            <div><img src="images/tm-small-logo.png"></div>
+            <div><img src="images/linkedin.png"></div>
+            <div><img src="images/youtube.png"></div>
+            <div><img src="images/twitter.png"></div>
+            <div><img src="images/insta.png"></div>
+            <div><img src="images/pinterest.png"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+</body>
+
+</html>
