@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | Time Machine India</title>
+  <style>
+    :root {
+      --max-width: 1200px;
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 24px;
+      --space-lg: 40px;
+      --text-dark: #1e1e1e;
+      --brand-red: #a00016;
+      --brand-blue: #2f4a87;
+      --surface: #ffffff;
+      --muted-surface: #f6f7fb;
+      --border: #d9dfea;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      background:
+        radial-gradient(circle at top left, rgba(47, 74, 135, 0.12), transparent 34%),
+        radial-gradient(circle at top right, rgba(160, 0, 22, 0.1), transparent 30%),
+        linear-gradient(180deg, #f7f8fc 0%, #ffffff 36%, #f3f5fa 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 6px clamp(16px, 5vw, 50px);
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .logo img {
+      width: 100px;
+      display: block;
+    }
+
+    .top-links-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 10px clamp(16px, 5vw, 50px) 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .top-links a {
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .top-links a:hover {
+      color: var(--brand-red);
+    }
+
+    .register-shell {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 40px) clamp(16px, 5vw, 50px) 56px;
+    }
+
+    .register-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+      gap: clamp(20px, 4vw, 44px);
+      align-items: stretch;
+    }
+
+    .intro-panel,
+    .form-panel {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(23, 33, 68, 0.12);
+    }
+
+    .intro-panel {
+      position: relative;
+      min-height: 620px;
+      padding: clamp(28px, 4vw, 48px);
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(18, 28, 60, 0.34), rgba(18, 28, 60, 0.78)),
+        url("images/hero.png") center center / cover no-repeat;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .intro-panel h1 {
+      margin: 24px 0 14px;
+      max-width: 10ch;
+      font-size: clamp(42px, 6.5vw, 84px);
+      line-height: 0.92;
+      font-style: italic;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    .intro-panel p {
+      max-width: 44ch;
+      margin: 0 0 18px;
+      font-size: clamp(16px, 1.8vw, 18px);
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .intro-points {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .intro-point {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      max-width: 360px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+    }
+
+    .intro-point strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .form-panel {
+      background: var(--surface);
+      border: 1px solid rgba(216, 223, 234, 0.8);
+    }
+
+    .form-header {
+      padding: clamp(24px, 4vw, 34px);
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(90deg, rgba(47, 74, 135, 0.06), rgba(160, 0, 22, 0.06));
+    }
+
+    .form-header h2 {
+      margin: 0 0 8px;
+      color: var(--brand-blue);
+      font-size: clamp(28px, 3vw, 38px);
+    }
+
+    .form-header p {
+      margin: 0;
+      color: #586074;
+      line-height: 1.55;
+    }
+
+    .register-form {
+      padding: clamp(22px, 4vw, 34px);
+      display: grid;
+      gap: 18px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #28324f;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 14px;
+      font: inherit;
+      color: var(--text-dark);
+      background: #fff;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 4px rgba(47, 74, 135, 0.12);
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #4e5770;
+    }
+
+    .checkbox-row input {
+      margin-top: 3px;
+      accent-color: var(--brand-red);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .submit-btn,
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 10px;
+      border: none;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      background: var(--brand-red);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(160, 0, 22, 0.22);
+    }
+
+    .submit-btn:hover {
+      background: #8b0014;
+    }
+
+    .ghost-btn {
+      border: 1px solid var(--border);
+      color: var(--brand-blue);
+      background: var(--muted-surface);
+    }
+
+    .form-footnote {
+      margin: 0;
+      color: #5f6981;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .form-footnote a {
+      color: var(--brand-red);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 980px) {
+      .register-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-panel {
+        min-height: 460px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .navbar {
+        padding: 4px 16px;
+      }
+
+      .logo img {
+        width: 84px;
+      }
+
+      .top-links-inner {
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 8px 16px 0;
+      }
+
+      .register-shell {
+        padding: 18px 16px 40px;
+      }
+
+      .intro-panel {
+        min-height: 420px;
+        padding: 22px;
+      }
+
+      .intro-panel h1 {
+        max-width: none;
+      }
+
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .submit-btn,
+      .ghost-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="navbar">
+    <a class="logo" href="index.html" aria-label="Time Machine India home">
+      <img src="images/logo.jpg" alt="Time Machine India Logo">
+    </a>
+
+    <div class="menu">
+      <div class="top-links">
+        <div class="top-links-inner">
+          <a href="index.html">Home</a>
+          <a href="#">Why TMI Design</a>
+          <a href="#">Categories</a>
+          <a href="#">Explore</a>
+          <a href="#">How it Works</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="register-shell">
+    <section class="register-hero" aria-labelledby="register-title">
+      <aside class="intro-panel">
+        <div class="intro-badge">Join Time Machine India</div>
+        <h1>Build your brand story</h1>
+        <p>
+          Create a member profile to access creative marketing opportunities, campaign updates, and the latest
+          Time Machine India network features.
+        </p>
+
+        <div class="intro-points">
+          <div class="intro-point">
+            <strong>Fast account setup with a clear registration flow.</strong>
+          </div>
+          <div class="intro-point">
+            <strong>Designed to work smoothly on desktop, tablet, and mobile.</strong>
+          </div>
+          <div class="intro-point">
+            <strong>Matches the existing site branding and navigation.</strong>
+          </div>
+        </div>
+      </aside>
+
+      <section class="form-panel">
+        <div class="form-header">
+          <h2 id="register-title">User Registration</h2>
+          <p>Fill in your details below to create your account.</p>
+        </div>
+
+        <form class="register-form" action="#" method="post">
+          <div class="field-grid">
+            <div class="field">
+              <label for="first-name">First name</label>
+              <input id="first-name" name="firstName" type="text" placeholder="Enter first name" autocomplete="given-name" required>
+            </div>
+            <div class="field">
+              <label for="last-name">Last name</label>
+              <input id="last-name" name="lastName" type="text" placeholder="Enter last name" autocomplete="family-name" required>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field full-width">
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number</label>
+              <input id="phone" name="phone" type="tel" placeholder="Enter mobile number" autocomplete="tel" required>
+            </div>
+            <div class="field">
+              <label for="organization">Organization</label>
+              <input id="organization" name="organization" type="text" placeholder="Company or brand name">
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password" placeholder="Create password" autocomplete="new-password" required>
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm password</label>
+              <input id="confirm-password" name="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" required>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="role">Primary interest</label>
+              <select id="role" name="role" required>
+                <option value="" selected disabled>Select an option</option>
+                <option>Brand promotion</option>
+                <option>Creative services</option>
+                <option>Partnerships</option>
+                <option>General membership</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" placeholder="Enter your city">
+            </div>
+          </div>
+
+          <div class="field full-width">
+            <label for="message">Tell us about your requirement</label>
+            <textarea id="message" name="message" placeholder="Share what you want to build, promote, or explore."></textarea>
+          </div>
+
+          <label class="checkbox-row" for="terms">
+            <input id="terms" name="terms" type="checkbox" required>
+            <span>I agree to the terms and confirm that the information provided is accurate.</span>
+          </label>
+
+          <div class="actions">
+            <button class="submit-btn" type="submit">Create Account</button>
+            <a class="ghost-btn" href="index.html">Back to Home</a>
+          </div>
+
+          <p class="form-footnote">
+            Already have an account? <a href="index.html">Return to the home page</a> and use the login entry point.
+          </p>
+        </form>
+      </section>
+    </section>
+  </main>
+</body>
+
+</html>
