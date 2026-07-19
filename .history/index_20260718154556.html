@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Machine India</title>
+
+  <style>
+    :root {
+      --max-width: 1200px;
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 24px;
+      --space-lg: 40px;
+      --text-dark: #1e1e1e;
+      --brand-red: #a00016;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      overflow-x: hidden;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      background: #fff;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px clamp(16px, 5vw, 50px);
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .logo img {
+      width: 100px;
+    }
+
+    .menu img {
+      width: 30px;
+      cursor: pointer;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: min(76vw, 760px);
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-image {
+      position: relative;
+    }
+
+    .hero-text {
+      position: absolute;
+      top: clamp(20px, 5vw, 48px);
+      left: 48%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 2;
+      width: min(100%, 1100px);
+      padding: 0 var(--space-sm);
+    }
+
+    .hero-text h1 {
+      text-align: center;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-weight: 900;
+      font-size: clamp(40px, 8vw, 118px);
+      font-style: italic;
+      color: white;
+      line-height: 0.9;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 14px rgba(0, 0, 0, 0.68);
+      margin: 0 auto;
+      max-width: 90%;
+      white-space: normal;
+    }
+
+    .hero-drive {
+      font-size: 1.18em;
+    }
+
+    .hero-forges {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 1.18em;
+      transform: translateX(clamp(-100px, -8vw, -24px));
+    }
+
+    .hero-text h4 {
+      display: block;
+      color: white;
+      opacity: 1;
+      font-style: normal;
+      visibility: visible;
+      margin-top: clamp(8px, 2.2vw, 28px);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-size: clamp(16px, 2.2vw, 24px);
+      font-style: normal;
+    }
+
+    .container {
+      width: 100%;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .talk-btn {
+      display: inline-block;
+      background-color: var(--brand-red);
+      color: #fff;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-size: clamp(15px, 1.7vw, 18px);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 14px clamp(18px, 3vw, 40px);
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .content {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-lg) clamp(16px, 4vw, 28px) 10px;
+    }
+
+    .content-text {
+      flex: 1 1 520px;
+      padding-left: 0;
+    }
+
+
+    .content-text p {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-size: clamp(16px, 1.5vw, 20px);
+      line-height: 1.55;
+      margin: 0 0 16px;
+    }
+
+    .welcome-main {
+      margin-left: -10px;
+      margin-left: calc(10px - clamp(16px, 4vw, 28px));
+    }
+
+    .welcome-left-edge {
+      margin-left: calc(10px - clamp(16px, 4vw, 28px));
+    }
+
+    .content-text h2 {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 700;
+      margin: 28px 0 12px;
+    }
+
+    .voyager-image {
+      flex: 1 1 560px;
+      display: flex;
+      align-self: flex-end;
+      justify-content: flex-end;
+      margin: 0 0 20px;
+    }
+
+    @media (min-width: 1025px) {
+      .voyager-image {
+        margin-top: 100px;
+      }
+    }
+
+    .voyager-image img {
+      width: min(500px, 100%);
+      height: auto;
+      max-height: 280px;
+      object-fit: contain;
+    }
+
+    .content-lasvegas {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: clamp(20px, 5vw, 42px);
+      min-height: clamp(360px, 56vw, 500px);
+      background: url("images/Las2.jpeg") center center no-repeat;
+      background-size: cover;
+      background-position: center top;
+    }
+
+    .lasvegas-text {
+      display: flex;
+      justify-content: center;
+      position: static;
+      color: white;
+      opacity: 1;
+      visibility: visible;
+      margin-top: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-style: normal;
+      padding: 0 16px;
+      font-size: clamp(28px, 6vw, 60px);
+      text-align: center;
+    }
+
+    .lasvegas-text h2 {
+      margin: 0;
+      font-size: inherit;
+    }
+
+    .success-story {
+      display: block;
+      position: static;
+      color: white;
+      opacity: 1;
+      visibility: visible;
+      margin-top: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-weight: bold;
+      transform: none;
+      font-size: clamp(18px, 2vw, 22px);
+    }
+
+    .success-story p {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .post-btn {
+      display: inline-block;
+      position: static;
+      background: #c20d3a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 36px;
+      margin-left: 0;
+
+      font-size: 16px;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+
+    }
+
+    .steps-banner {
+      width: 100%;
+      min-height: 90px;
+      padding: 14px 16px;
+      background: linear-gradient(90deg, #2f4a87 0%, #344c8d 50%, #a10fe2 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .steps-banner h2 {
+      margin: 0;
+      color: #fff;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 600;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+
+    .light-gradient {
+      width: 100%;
+      margin: 0;
+      background: linear-gradient(90deg,
+          #d3d3d3 0%,
+          #e5e5e5 35%,
+          #f4f4f4 70%,
+          #ffffff 100%);
+    }
+
+    .five-columns {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 32px);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .column {
+      min-width: 0;
+      padding: 25px 20px;
+      text-align: left;
+      border-radius: 8px;
+
+    }
+
+    .column:first-child {
+      grid-column: span 3;
+      text-align: center;
+    }
+
+    .seeing-column {
+      grid-column: span 4;
+    }
+
+    .column-middle {
+      display: flex;
+      align-items: center;
+      grid-column: span 2;
+      min-height: 180px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .column-middle h4 {
+      margin: 0;
+      position: static;
+    }
+
+    .social-column {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      min-height: 220px;
+      padding: 25px 10px 25px 0;
+      grid-column: span 3;
+    }
+
+    .social-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 50px;
+      margin-left: 10px;
+    }
+
+    .social-buttons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .social-btn {
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .social-btn img {
+      width: 32px;
+      height: 32px;
+      display: block;
+    }
+
+    .column h3 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      color: #2f4a87;
+    }
+
+    .column h4 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #000000;
+      text-align: left;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .column p {
+      margin: 0;
+      font-size: 16px;
+      color: #555;
+      text-align: left;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      font-style: normal;
+    }
+
+    .tmi-logo {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      margin-left: -40px;
+      margin-top: 65px;
+    }
+
+    .cta-center {
+      text-align: center;
+      margin-top: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-text {
+        left: 50%;
+      }
+
+      .hero-forges {
+        transform: translateX(clamp(-54px, -5vw, -18px));
+      }
+
+      .content {
+        gap: 18px;
+      }
+
+      .five-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .column:first-child,
+      .seeing-column,
+      .column-middle {
+        grid-column: span 1;
+      }
+
+      .social-column {
+        grid-column: 1 / -1;
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 14px 16px;
+      }
+
+      .logo img {
+        width: 84px;
+      }
+
+      .hero-text {
+        top: 20px;
+        left: 50%;
+        width: calc(100% - 24px);
+      }
+
+      .hero-text h1 {
+        font-size: clamp(34px, 11vw, 58px);
+        line-height: 1;
+      }
+
+      .hero-text h4 {
+        font-size: 16px;
+      }
+
+      .content {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding-top: 24px;
+        padding-bottom: 0;
+      }
+
+      .content-text {
+        flex: 1 1 auto;
+        padding: 0;
+      }
+
+      .welcome-main,
+      .welcome-left-edge {
+        margin-left: 0;
+      }
+
+      .content-text p {
+        font-size: 17px;
+        line-height: 1.45;
+      }
+
+      .voyager-image {
+        flex: 0 0 auto;
+        justify-content: flex-end;
+        align-self: flex-end;
+        margin: 8px 0 0;
+        width: 100%;
+      }
+
+      .voyager-image img {
+        width: min(100%, 420px);
+        max-height: 250px;
+        margin-left: auto;
+      }
+
+      .content-lasvegas {
+        min-height: 380px;
+        margin-top: 0;
+      }
+
+      .lasvegas-text {
+        font-size: clamp(24px, 7vw, 34px);
+      }
+
+      .success-story {
+        font-size: 18px;
+      }
+
+      .post-btn {
+        margin-left: 0;
+      }
+
+      .five-columns {
+        grid-template-columns: 1fr;
+        padding: 16px;
+        gap: 16px;
+      }
+
+      .column,
+      .column:first-child,
+      .seeing-column,
+      .column-middle,
+      .social-column {
+        grid-column: span 1;
+        min-height: auto;
+        padding: 12px 0;
+      }
+
+      .social-buttons {
+        justify-content: flex-start;
+        margin-top: 0;
+        gap: 12px;
+        margin-left: 0;
+      }
+
+      .tmi-logo {
+        width: min(240px, 68vw);
+        margin-top: 0;
+        margin-left: 0;
+      }
+
+      .hero-forges {
+        transform: none;
+        white-space: normal;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-image img {
+        height: 420px;
+      }
+
+      .voyager-image img {
+        width: min(100%, 340px);
+        max-height: 210px;
+      }
+
+      .hero-text {
+        top: 14px;
+      }
+
+      .hero-text h1 {
+        font-size: clamp(28px, 10.5vw, 42px);
+      }
+
+      .hero-text h4 {
+        margin-top: 10px;
+        font-size: 14px;
+        line-height: 1.35;
+      }
+
+      .success-story p {
+        gap: 10px;
+      }
+
+      .post-btn,
+      .talk-btn {
+        width: 100%;
+        max-width: 260px;
+      }
+    }
+  </style>
+
+
+</head>
+
+<body>
+  <div class="navbar">
+    <div class="logo">
+      <img src="images/logo.jpg" alt="Time Machine India Logo">
+    </div>
+
+    <div class="menu">
+      <img src="images/menu.png" alt="Menu">
+    </div>
+  </div>
+  <section class="container">
+    <div class="hero-image">
+      <img src="images/hero.png" alt="Hero Image">
+
+      <div class="hero-text">
+
+        <h1><span class="hero-drive">DRIVE THAT</span><br><span class="hero-forges">FORGES A FUTURE</span></h1>
+
+        <h4>The Best in Marketing Creative Storyteller and Network Service</h4>
+
+        <div><button class="talk-btn">Talk to Goutam</button></div>
+      </div>
+    </div>
+    <div class="content">
+      <div class="content-text">
+        <p class="welcome-main welcome-left-edge">
+          Welcome to timemachineindia.com The Best in Marketing Creative Storyteller and Network Service dynamic digital
+          platform that has made significant mark in both National and International markets.
+        </p>
+        <p class="welcome-main">
+          Our deep understanding of categories like FMCG products, Health Care, Fashion, Pharma, Technology and Retail
+          met with stellar creative execution, make us a uniquely powerful brand partner.
+        </p>
+        <h2>The Art of Insightful Connection</h2>
+        <p class="welcome-main">In a world of overloaded information. How do you stand out in eight seconds and make the
+          right impression.
+          timemachineindia.com master the art of marketing‑led creative storytelling. Whether it’s through leadership
+          positioning, engaging branding projects, multimedia film & video, exhibition design visual language, mass
+          media press advertising or social media, direct campaigns and photography.</p>
+        <h2>Expertise At Your Command</h2>
+        <p class="welcome-main">We pride ourselves on our wealth of knowledge and expertise. We believe that every brand
+          has a unique story
+          waiting to be told, and we are here to help you articulate that narrative effectively.</p>
+        <div class="cta-center">
+          <button class="talk-btn">Our Services</button>
+        </div>
+
+      </div>
+      <div class="voyager-image">
+        <img src="images/bdrs-300x179.jpeg" width="460" height="280" alt="BDRS Image">
+      </div>
+    </div>
+    <div class="content-lasvegas">
+      <div class="lasvegas-text">
+        <h2>We also made Las Vegas smile</h2>
+      </div>
+      <div class="success-story">
+        <p>
+          A SUCCESS STORY
+          <button class="post-btn">POST</button>
+        </p>
+      </div>
+    </div>
+
+    <section class="steps-banner">
+      <h2>Three easy steps. Post. Pay. Approve.</h2>
+    </section>
+
+    <section class="light-gradient">
+
+      <div class="five-columns">
+        <div class="column">
+          <img class="tmi-logo" src="images/tmi1-logo-1.png" alt="Time Machine Logo">
+        </div>
+
+        <div class="column seeing-column">
+          <h4>Seeing comes before words</h4>
+          <p>
+            Timemachineindia.com The Best in Marketing Creative Storyteller and Network Service.
+            Our path breaking ideas. Strategic creative direction
+            with clearly define objective, provide best single minded focused solution to the given project.
+          </p>
+        </div>
+
+        <div class="column column-middle">
+          <h4>A different league</h4>
+        </div>
+
+        <div class="column social-column">
+          <div class="social-buttons">
+            <div><a href="https://timemachineindia.com" target="_blank" rel="noopener noreferrer"><img src="images/tm-small-logo.png" alt="TMI"></a></div>
+            <div><a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"><img src="images/linkedin.png" alt="LinkedIn"></a></div>
+            <div><a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer"><img src="images/youtube.png" alt="YouTube"></a></div>
+            <div><a href="https://x.com" target="_blank" rel="noopener noreferrer"><img src="images/twitter.png" alt="Twitter"></a></div>
+            <div><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer"><img src="images/insta.png" alt="Instagram"></a></div>
+            <div><a href="https://www.pinterest.com" target="_blank" rel="noopener noreferrer"><img src="images/pinterest.png" alt="Pinterest"></a></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </section>
+</body>
+
+</html>
